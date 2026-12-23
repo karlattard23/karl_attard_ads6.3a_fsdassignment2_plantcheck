@@ -1,0 +1,37 @@
+@model List<PlantResult>
+@{ ViewData["Title"] = "My history"; }
+<h1>My history</h1>
+@if (Model.Count == 0)
+{
+    <p>You have no saved photos yet. <a href="/">Check your first plant</a></p>
+}
+else
+{
+<form method="get" action="/history/compare" id="compare">
+@if (Model.Count > 1)
+{
+    <div class="row"><label for="compareBtn">Select two photos of the same leaf to track changes.</label>
+    <button id="compareBtn" disabled>Compare photos</button></div>
+}
+else
+{
+    <p>Photograph the same leaf again in a week to compare its progress.</p>
+}
+<table>
+<thead><tr><th>Photo</th><th>Plant</th><th>Date</th><th>Result</th></tr></thead>
+<tbody>
+@foreach (var entry in Model)
+{
+    <tr><td><div class="photo">
+    @if (Model.Count > 1)
+    {
+        <input type="checkbox" name="ids" value="@entry.Id" aria-label="Select @entry.Plant check @entry.Id for comparison">
+    }
+    <img loading="lazy" src="@entry.Thumbnail" alt="@entry.Plant"></div></td>
+    <td>@entry.Plant</td><td>@entry.CreatedUtc.ToString("d MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
+    <td><a href="/results/@entry.Id">View result</a></td></tr>
+}
+</tbody></table>
+</form>
+<script src="/compare.js" defer></script>
+}

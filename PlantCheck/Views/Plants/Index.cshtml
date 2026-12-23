@@ -1,0 +1,15 @@
+@{ ViewData["Title"] = "New check"; }
+<h1>Check a plant</h1>
+<p>Upload a photo of the affected leaf.</p>
+<form id="check" class="panel" enctype="multipart/form-data" method="post" action="/api/analyse">
+<input type="file" id="image" name="image" accept="image/png,image/jpeg" hidden>
+<div id="empty">
+<svg width="62" height="58" viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M5 18Q5 14 10 14H19L24 7H40L45 14H54Q59 14 59 19V45Q59 50 54 50H10Q5 50 5 45Z"/><circle cx="32" cy="31" r="11"/></svg>
+<strong>Drop a leaf photo here</strong><small>JPEG or PNG · Up to 5 MB and 16 megapixels</small>
+</div>
+<img hidden id="preview" alt="Selected leaf">
+<div class="row" id="pick"><span id="filename" hidden></span><button type="button" class="outline" id="choose">Choose photo</button></div>
+<p id="message" role="status"></p>
+<button id="analyse" disabled>Analyse photo</button>
+</form>
+<script src="/upload.js" defer></script>

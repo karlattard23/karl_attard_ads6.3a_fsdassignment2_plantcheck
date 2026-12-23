@@ -1,0 +1,11 @@
+@model PlantResult
+@{ ViewData["Title"] = "Plant feedback"; }
+<h1>Plant feedback</h1>
+<article class="panel">
+<img src="@Model.Large" alt="@Model.Plant">
+<div><h2>@Model.Plant</h2>
+<h3>What I can see</h3><p>@Model.Observation</p>
+<h3>What to check</h3><p>@Model.Advice</p>
+<small>A photo alone cannot confirm the cause.</small></div>
+</article>
+<div class="row"><strong><span class="tick">✓</span> Saved to your history</strong><a class="button" href="/history">View history</a></div>

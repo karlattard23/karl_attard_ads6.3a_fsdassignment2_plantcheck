@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ViewData["Title"] · PlantCheck</title>
+<link rel="stylesheet" href="/site.css" asp-append-version="true">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="/"><svg width="35" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M32 3C10 3 2 15 7 28Q32 37 32 3ZM3 33L23 12"/></svg>PlantCheck</a>
+@if (User.Identity!.IsAuthenticated)
+{
+    var history = Context.Request.Path.StartsWithSegments("/history");
+    <nav><a href="/" class="@(!history ? "active" : "")">New check</a><a href="/history" class="@(history ? "active" : "")">History</a></nav>
+    <div class="account">@User.Identity.Name<form asp-action="Logout" asp-controller="Account" method="post"><button class="link">Sign out</button></form></div>
+}
+</div></header>
+<main>@RenderBody()</main>
+</body></html>

@@ -1,0 +1,14 @@
+.tools/
+cloudinary.local.json
+**/bin/
+**/obj/
+*.db*
+.DS_Store
+*.local.json
+*.zip
+.env*
+__pycache__/
+*.pyc
+.vs/
+.idea/
+*.user

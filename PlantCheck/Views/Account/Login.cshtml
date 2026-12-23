@@ -1,0 +1,11 @@
+@{ ViewData["Title"] = "Sign in"; }
+<section class="login">
+<h1>Sign in</h1>
+<p>Check a plant and revisit your saved photos.</p>
+<form method="post" asp-action="Login" class="panel">
+<div asp-validation-summary="All" role="alert"></div>
+<label>Username<input name="username" autocomplete="username" required autofocus></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<button>Sign in</button>
+</form>
+</section>

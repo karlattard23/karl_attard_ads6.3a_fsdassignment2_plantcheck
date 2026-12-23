@@ -1,0 +1,21 @@
+@model List<PlantResult>
+@{ ViewData["Title"] = "Leaf progress"; }
+<h1>Leaf progress</h1>
+<p>Look for new spots or a change in the damaged area. Lighting can affect how the colours appear.</p>
+<div class="comparison">
+@for (var i = 0; i < Model.Count; i++)
+{
+    var check = Model[i];
+    <section class="panel">
+        <h2>@(i == 0 ? "Earlier" : "Later")</h2>
+        <small>@check.CreatedUtc.ToString("d MMM yyyy, HH:mm", System.Globalization.CultureInfo.InvariantCulture) UTC</small>
+        <img src="@check.Large" alt="@check.Plant">
+        <h3>@check.Plant</h3>
+        <p>@check.Observation</p>
+        <h3>Care check</h3>
+        <p>@check.Advice</p>
+        <a href="/results/@check.Id">View result</a>
+    </section>
+}
+</div>
+<div class="row"><a href="/history">Back to history</a><a href="/" class="button">New check</a></div>
